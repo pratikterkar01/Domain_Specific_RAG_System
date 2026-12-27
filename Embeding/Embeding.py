@@ -7,6 +7,9 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_qdrant import QdrantVectorStore, RetrievalMode, SparseEmbeddings, SparseVector
 from qdrant_client import QdrantClient, models
 from Retrival import qdrant_hybrid as QH
+from Utils import Config
+
+global_variable = Config.get_settings()
 
 class OOMSafeEmbeddings(Embeddings):
     """Wraps an embedding model. On CUDA out-of-memory it halves the batch size
@@ -201,8 +204,8 @@ class Embeding:
                 embedding=embeddings,
                 sparse_embedding=BM25SparseEmbeddings(),  # queries do not need avgdl
                 retrieval_mode=RetrievalMode.HYBRID,
-                vector_name=QH.DENSE,
-                sparse_vector_name=QH.SPARSE,
+                vector_name=global_variable.DENSE,
+                sparse_vector_name=global_variable.SPARSE,
             )
         return QdrantVectorStore(
             client=client,
